@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://woadg8r6xup1"]
+
+[ext_resource type="Script" uid="uid://boy7gjdbaauel" path="res://scenes/door.gd" id="1_eyv6f"]
+[ext_resource type="Texture2D" uid="uid://dtqb30rbmuxjj" path="res://assets/sprites/door2.png" id="1_yfgsh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eyv6f"]
+atlas = ExtResource("1_yfgsh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mg2as"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eyv6f")
+}],
+"loop": true,
+"name": &"door",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ebfc"]
+radius = 25.079872
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yfgsh"]
+radius = 41.04875
+
+[node name="Door" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, -28)
+sprite_frames = SubResource("SpriteFrames_mg2as")
+animation = &"door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -25)
+shape = SubResource("CircleShape2D_1ebfc")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("1_eyv6f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -25)
+shape = SubResource("CircleShape2D_yfgsh")

@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://cv10f5e1q3w2l"]
+
+[ext_resource type="Texture2D" uid="uid://6a05705lshoh" path="res://assets/sprites/six sided die.png" id="1_27nyo"]
+[ext_resource type="Script" uid="uid://b3qnqwflu7qkb" path="res://scenes/dice.gd" id="1_mg5ex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mg5ex"]
+atlas = ExtResource("1_27nyo")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi81l"]
+atlas = ExtResource("1_27nyo")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1ht6"]
+atlas = ExtResource("1_27nyo")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yk8ku"]
+atlas = ExtResource("1_27nyo")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tannu"]
+atlas = ExtResource("1_27nyo")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb8pk"]
+atlas = ExtResource("1_27nyo")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ocjtb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mg5ex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi81l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1ht6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yk8ku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tannu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pb8pk")
+}],
+"loop": true,
+"name": &"Dice",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mg5ex"]
+
+[node name="Dice" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_mg5ex")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ocjtb")
+animation = &"Dice"
+frame_progress = 0.19220787
+
+[node name="Area2D" type="Area2D" parent="."]
+process_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+process_mode = 1
+shape = SubResource("CircleShape2D_mg5ex")

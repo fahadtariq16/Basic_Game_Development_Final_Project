@@ -1,0 +1,82 @@
+[gd_scene load_steps=12 format=3 uid="uid://bbw8tfu2650v8"]
+
+[ext_resource type="Script" uid="uid://d3whccli4p8r1" path="res://scenes/enemies_4.gd" id="1_v77jx"]
+[ext_resource type="Texture2D" uid="uid://44tl5o0pmeo8" path="res://assets/sprites/Attack_1_2.png" id="2_b80mw"]
+[ext_resource type="Texture2D" uid="uid://2i1a1v5us1on" path="res://assets/sprites/idle_2.png" id="3_b80mw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b80mw"]
+atlas = ExtResource("2_b80mw")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nayjn"]
+atlas = ExtResource("2_b80mw")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p7nf"]
+atlas = ExtResource("2_b80mw")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wd1gr"]
+atlas = ExtResource("2_b80mw")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7culg"]
+atlas = ExtResource("3_b80mw")
+region = Rect2(0, 0, 120, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3v1cr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b80mw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nayjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p7nf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wd1gr")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7culg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v77jx"]
+radius = 17.029387
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b80mw"]
+radius = 32.140316
+
+[node name="Enemies4" type="CharacterBody2D"]
+script = ExtResource("1_v77jx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(6, -32)
+scale = Vector2(0.6333334, 0.6770833)
+sprite_frames = SubResource("SpriteFrames_3v1cr")
+animation = &"attack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -17)
+shape = SubResource("CircleShape2D_v77jx")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -17)
+shape = SubResource("CircleShape2D_b80mw")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

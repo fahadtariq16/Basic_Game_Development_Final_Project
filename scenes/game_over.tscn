@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dc504ag77prsh"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1067.0
+offset_bottom = 527.0
+color = Color(0.70980394, 0, 0.23921569, 1)
+
+[node name="game over" type="Label" parent="."]
+layout_mode = 0
+offset_left = 563.0
+offset_top = 106.0
+offset_right = 650.0
+offset_bottom = 129.0
+text = "Game Over"

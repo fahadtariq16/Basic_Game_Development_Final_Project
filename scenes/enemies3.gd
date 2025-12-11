@@ -1,0 +1,108 @@
+extends CharacterBody2D
+
+# Movement variables
+@export var speed: float = 50.0
+@export var gravity: float = 980.0
+
+# Direction: 1 = right, -1 = left
+var direction: int = 1
+var hp = 50
+
+# Raycasts for edge detection
+@onready var floor_checker_right: RayCast2D
+@onready var floor_checker_left: RayCast2D
+@onready var wall_checker: RayCast2D
+
+func _ready():
+	# Create raycasts for edge detection
+	setup_raycasts()
+	$"../Dice3".visible = false
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name == "Player":
+		$"../Dice3".visible = true
+		get_tree().paused = true
+		$"../Dice3".target_enemy = self  # assign this enemy
+
+
+func setup_raycasts():
+	# Right edge checker
+	floor_checker_right = RayCast2D.new()
+	floor_checker_right.position = Vector2(16, 0)
+	floor_checker_right.target_position = Vector2(0, 20)
+	floor_checker_right.enabled = true
+	add_child(floor_checker_right)
+
+	# Left edge checker
+	floor_checker_left = RayCast2D.new()
+	floor_checker_left.position = Vector2(-16, 0)
+	floor_checker_left.target_position = Vector2(0, 20)
+	floor_checker_left.enabled = true
+	add_child(floor_checker_left)
+
+	# Wall checker
+	wall_checker = RayCast2D.new()
+	wall_checker.target_position = Vector2(20, 0)
+	wall_checker.enabled = true
+	add_child(wall_checker)
+
+
+func _physics_process(delta):
+	# Apply gravity
+	if not is_on_floor():
+		velocity.y += gravity * delta
+	else:
+		velocity.y = 0
+
+	# Check for edges & walls
+	check_turn_around()
+
+	# Move horizontally
+	velocity.x = direction * speed
+
+	# Update wall checker direction
+	wall_checker.target_position = Vector2(20 * direction, 0)
+
+	# Flip sprite and animate
+	if has_node("AnimatedSprite2D"):
+		$AnimatedSprite2D.flip_h = direction < 0
+		$AnimatedSprite2D.play("attack")
+
+	move_and_slide()
+
+
+func check_turn_around():
+	var no_floor_ahead = false
+
+	if direction == 1 and not floor_checker_right.is_colliding():
+		no_floor_ahead = true
+	elif direction == -1 and not floor_checker_left.is_colliding():
+		no_floor_ahead = true
+
+	var hit_wall = wall_checker.is_colliding()
+
+	if no_floor_ahead or hit_wall:
+		direction *= -1
+
+
+func attack():
+	print("ENEMY3 ATTACKS!")
+
+
+func take_damage(amount):
+	hp -= amount
+	print("Enemy3 HP:", hp)
+
+	if hp <= 0:
+		die()
+
+
+func die():
+	print("ENEMY3 DIED!")
+
+	if has_node("AnimatedSprite2D"):
+		$AnimatedSprite2D.play("dead")
+
+	await get_tree().create_timer(0.5).timeout
+	queue_free()
